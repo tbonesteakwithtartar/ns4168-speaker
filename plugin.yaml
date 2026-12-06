@@ -1,0 +1,60 @@
+# The Guition 4848S040's NS4168 amplifier on its "Speak" connector (MX1.25, 2 pins): BCLK GPIO1, LRCLK GPIO2, data
+# GPIO40. These three pins are the relays' on a relay version of the board: three 0-ohm links beside the amplifier
+# decide which, R21-R23 for the speaker and R25-R27 for the relays. Never use the relays and this plugin together.
+#
+# The NS4168 takes I2S as it is and has no volume register: the speaker turns the volume down in software. It is fed in
+# stereo at 48 kHz: on an ESP32-S3 a mono slot puts a zero between the samples, which this amplifier plays as a buzz.
+# A mixer in front of it makes any sound stereo, and a resampler in front of that takes any rate (a 16 kHz chime): that
+# resampler is the screen's speaker, ts_speaker, the one other plugins play on.
+i2s_audio:
+  - id: ns4168_speaker_bus
+    i2s_lrclk_pin: GPIO2
+    i2s_bclk_pin: GPIO1
+
+speaker:
+  - platform: i2s_audio
+    id: ns4168_speaker_out
+    i2s_audio_id: ns4168_speaker_bus
+    i2s_dout_pin: GPIO40
+    dac_type: external
+    sample_rate: 48000
+    bits_per_sample: 16bit
+    channel: stereo
+    buffer_duration: 100ms
+    # The bus keeps running in silence once it started, so the amplifier does not pop before every sound.
+    timeout: never
+  - platform: mixer
+    id: ns4168_speaker_mixer
+    output_speaker: ns4168_speaker_out
+    num_channels: 2
+    task_stack_in_psram: true
+    source_speakers:
+      # A plugin's sound is handed over from the screen's loop: half a second of room covers its longest absence.
+      - id: ns4168_speaker_input
+        buffer_duration: 500ms
+  - platform: resampler
+    id: ts_speaker
+    output_speaker: ns4168_speaker_input
+    task_stack_in_psram: true
+    buffer_duration: 500ms
+
+number:
+  - platform: template
+    id: ns4168_speaker_volume
+    name: "Speaker volume"
+    icon: mdi:volume-high
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 5
+    initial_value: 80
+    restore_value: true
+    optimistic: true
+    on_value:
+      - speaker.volume_set:
+          id: ns4168_speaker_out
+          volume: !lambda "return x / 100.0f;"
+
+ns4168_speaker:
+  volume: ns4168_speaker_volume

@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "screen": {
+    "setting_volume": "Speaker volume"
+  },
+  "app": {
+    "name": "NS4168 speaker",
+    "summary": "Turns on the speaker built into the Guition 4-inch screen, for chimes and sounds of other plugins.",
+    "setting_volume": "Speaker volume"
+  }
+}
