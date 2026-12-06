@@ -32,6 +32,8 @@ speaker:
       # A plugin's sound is handed over from the screen's loop: half a second of room covers its longest absence.
       - id: ns4168_speaker_input
         buffer_duration: 500ms
+      # ESPHome's mixer takes two inputs at least; this one is free for a later use (a media player).
+      - id: ns4168_speaker_spare
   - platform: resampler
     id: ts_speaker
     output_speaker: ns4168_speaker_input

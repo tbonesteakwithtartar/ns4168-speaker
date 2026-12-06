@@ -1,4 +1,4 @@
-# NS4168 speaker for Tessera (version 0.1.0)
+# NS4168 speaker for Tessera (version 0.1.1)
 
 > Only for a Guition ESP32-S3-4848S040 with its links set for the speaker (R21, R22, R23), not for the relays. The
 > speaker and the relays share three pins: never use both.
