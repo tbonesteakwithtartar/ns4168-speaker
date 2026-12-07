@@ -21,8 +21,9 @@ speaker:
     bits_per_sample: 16bit
     channel: stereo
     buffer_duration: 100ms
-    # The bus keeps running in silence once it started, so the amplifier does not pop before every sound.
-    timeout: never
+    # The bus stops half a second after a sound. Kept running in silence, its clock made a Guition buzz (on the relays'
+    # side of the links, or with no speaker plugged in); the price is a soft click before a sound.
+    timeout: 500ms
   - platform: mixer
     id: ns4168_speaker_mixer
     output_speaker: ns4168_speaker_out

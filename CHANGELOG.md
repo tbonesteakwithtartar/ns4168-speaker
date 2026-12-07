@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.2 - 2026-12-07
+- The I2S bus stops half a second after a sound instead of running on in silence: its clock made the board buzz.
+
 ## 0.1.1 - 2026-12-06
 - Builds with ESPHome 2026.11: its mixer takes two inputs at least, so the speaker has a second one, unused.
 

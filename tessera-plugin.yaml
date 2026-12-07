@@ -1,7 +1,7 @@
 # NS4168 speaker: the I2S amplifier built into the Guition ESP32-S3-4848S040 as the screen's speaker (ts_speaker), for
 # a chime, a tap sound or a voice of another plugin. Every word is a key into translations/<language>.json, part "app".
 id: ns4168_speaker
-version: 0.1.1
+version: 0.1.2
 api: "0.8"
 icon: speaker
 maintainer: tbonesteakwithtartar
