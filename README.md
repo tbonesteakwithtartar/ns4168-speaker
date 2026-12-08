@@ -30,7 +30,8 @@ Intranet chat, a tap sound, a timer.
 | No sound | The links on R21 to R23, the speaker in the Speak connector, Speaker volume above 0. |
 | A buzz or a metallic sound | Another plugin or an Override YAML sets the speaker to mono. |
 | The relays stopped working | Expected: they share the pins. Take this plugin off to use them. |
-| The build fails | Send the last lines of the build log. |
+| A buzz with nothing playing, also without this plugin | The backlight, not the speaker: Tessera, the screen's Settings, Extras, Backlight PWM 20 kHz. |
+| The build fails | The last lines of the build log; open an issue on this repository with them. |
 
 ## Limits
 
