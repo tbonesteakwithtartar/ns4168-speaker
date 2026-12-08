@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "name": "Nederlands"
+  },
+  "screen": {
+    "setting_volume": "Volume speaker"
+  },
+  "app": {
+    "name": "NS4168-speaker",
+    "summary": "Zet de ingebouwde speaker van het Guition 4-inch scherm aan, voor belsignalen en geluiden van andere plugins.",
+    "setting_volume": "Volume speaker"
+  }
+}

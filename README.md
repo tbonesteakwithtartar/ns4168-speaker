@@ -1,4 +1,4 @@
-# NS4168 speaker for Tessera (version 0.1.2)
+# NS4168 speaker for Tessera (version 0.1.3)
 
 > Only for a Guition ESP32-S3-4848S040 with its links set for the speaker (R21, R22, R23), not for the relays. The
 > speaker and the relays share three pins: never use both.
@@ -32,6 +32,10 @@ Intranet chat, a tap sound, a timer.
 | The relays stopped working | Expected: they share the pins. Take this plugin off to use them. |
 | A buzz with nothing playing, also without this plugin | The backlight, not the speaker: Tessera, the screen's Settings, Extras, Backlight PWM 20 kHz. |
 | The build fails | The last lines of the build log; open an issue on this repository with them. |
+
+## Boards tried
+
+Guition ESP32-S3-4848S040, the only board it is made for, with the chime of Intranet chat.
 
 ## Limits
 

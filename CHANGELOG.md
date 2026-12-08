@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.3 - 2026-12-08
+- Dutch, and a picture for the Plugins page.
+
 ## 0.1.2 - 2026-12-07
 - The I2S bus stops half a second after a sound instead of running on in silence: its clock made the board buzz.
 
